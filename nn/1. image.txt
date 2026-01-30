@@ -1,0 +1,45 @@
+1. Grayscale:
+	1 Channel - 0 to 255
+	0 -> Black
+	255 -> White
+
+2. RGB:
+	3 Channel - R(0 to 255), G(0 to 255) and B(0 to 255)
+
+	(R, G, B) = (0, 0, 0) -> Black
+	(R, G, B) = (255, 255, 255) -> White
+
+	(R, G, B) = (255, 0, 0) -> Red
+	(R, G, B) = (0, 255, 0) -> Green
+	(R, G, B) = (0, 0, 255) -> Blue
+
+3. Image Representation (ex. 28 x 28 px image):
+	1. Grayscale image:
+		- 28 x 28 numpy array contains values from 0 to 255 to each array value
+		- example (5 x 5 px)
+
+			[  0,  64, 128,  64,   0],
+    			[ 64, 128, 255, 128,  64],
+    			[128, 255, 255, 255, 128],
+    			[ 64, 128, 255, 128,  64],
+    			[  0,  64, 128,  64,   0]
+		- we can store it as numpy array like this, with 8 bit unsigned integer
+			image = np.array([ {array values} ], dtype=np.uint8)
+		- and print as image with matplotlib
+			plt.imshow(image)
+
+	2. RGB image:
+		- 28 x 28 numpy array contains values of 3 x (0 to 255) to each array value
+		- example (5 x 5 px)
+
+			[[[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
+ 			[[0,0,0], [255,0,0], [255,0,0], [255,0,0], [0,0,0]],
+ 			[[0,0,0], [255,0,0], [255,0,0], [255,0,0], [0,0,0]],
+ 			[[0,0,0], [255,0,0], [255,0,0], [255,0,0], [0,0,0]],
+ 			[[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]]]
+		- each color channel (R, G, or B) for each pixel usually contains an 8-bit integer value ranging from 0 to 255.
+		- each [R, G, B] triplet represents one pixel
+		- we can store it as numpy array like this
+			image = np.array([ {array values} ], dtype=np.uint8)
+		- and print as image with matplotlib
+			plt.imshow(image)

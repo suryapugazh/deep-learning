@@ -1,0 +1,12 @@
+1. Sequential Model
+	- It's a linearly stacked neural network model
+	- To build the Sequential Model:
+		- 1. Flatten Layer to make Dense layer(hidden layer) learn complex pattern.
+		- 2. Dense Layer with activation function ReLU (0 to infinity)
+		- 3. Output layer also Dense with softmax activation function (0 to 1)
+
+	Other(with Convolutional and Pooling Layer):
+	 Instantiate the Sequential model and add layers in order.
+		1. The first Conv2D layer requires the input_shape argument.
+		2. MaxPooling2D layers are typically used after convolutional layers to reduce dimensionality.
+		3. A Flatten layer is essential before adding Dense (fully connected) layers.

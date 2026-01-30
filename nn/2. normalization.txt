@@ -1,0 +1,12 @@
+X_train = X_train / 255
+X_test = X_test / 255
+
+The operation X_train = X_train / 255 is used to normalize the pixel values of images in the training dataset, bringing them from their original range of 0 to 255 down to a new range of 0.0 to 1.0.
+
+Each array value contains from 0 to 255, the Neural Network's activation function like sigmoid tanh perform much better when input value range from (0,1) or (-1,1). Also Range from pixel values 0 to 255 slows the optimization process like gradient descent.
+
+Reasons to normalize:
+	1. Normalization ensures that all input features (pixel/array) are on similar scale like (0.12, 0.43, 0.9, 1.0, etc..).
+	2. Data Type Conversion - Image data typically stored as unsigned integer (uint8). The normalization division operation converts all array values into floating point which are required for mathematical operations faster within the nn.
+
+By performing this simple division, we make the data much more "friendly" for the underlying mathematical algorithms, allowing the model to learn efficiently and accurately. The same normalization (division by 255) should also be applied to your test data (X_test) before evaluation to ensure consistency.

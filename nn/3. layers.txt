@@ -1,0 +1,59 @@
+1. Flatten Layer
+
+	- Input image to the neural network is flatten to 1D Array if the input image if 2D(grayscale) or 3D (RGB).
+	- Flattening in a CNN converts 3D feature maps (height x width x channels) from convolutional/pooling layers into a 1D vector.
+	- Example: 3D Array (5 x 5 px)
+
+		[[[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]],
+ 		[[0,0,0], [255,0,0], [255,0,0], [255,0,0], [0,0,0]],
+ 		[[0,0,0], [255,0,0], [255,0,0], [255,0,0], [0,0,0]],
+ 		[[0,0,0], [255,0,0], [255,0,0], [255,0,0], [0,0,0]],
+ 		[[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]]]
+
+	into 1D array
+
+		[  0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0 255   0   0 255   0   0 255   0   0   0   0   0   0   0   0 255   0   0 255   0   0 255   0   0   0   0   0   0   0   0 255   0   0 255   0   0 255   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0 0   0   0]
+
+	- Reason to Flatten:
+		Layer Compatibility - Fully connected (dense) layers require 1D input vectors, whereas preceding layers produce 3D feature maps.
+
+2. Dense Layer (Fully connected layer)
+	
+	- It can function as an Input / Hidden Layer / Output Layer in nn.
+	- Every neuron in a dense layer is connected to every neuron in the previous and subsequent layers. 
+	- This layer performs a weighted sum of inputs and applies an activation function to introduce non-linearity.
+
+3. Convolutional Layer (which uses filters)
+	- Conv2D
+
+4. Pooling Layer
+	- MaxPooling2D
+
+5. Activation Layer (usually ReLU)
+
+6. Regularization Layer (prevent overfitting)
+	- Dropout
+
+
+
+
+
+
+Correct order to implement keras layers in CNN:
+
+In a typical CNN, we first extract spatial features using convolution and pooling before transforming that data into a 1D vector for classification.
+
+The Standard Correct Order
+	1. Convolutional Layer: Uses filters to extract features from the input image.
+	2. Activation Layer (usually ReLU): Adds non-linearity to the model (often applied immediately after convolution).
+	3. Pooling Layer: Downsamples the data to reduce dimensionality and computational load.
+		Note: Steps 1–3 are often repeated multiple times to extract deeper features.
+	4. Flatten Layer: Converts the multi-dimensional feature maps into a single 1D vector.
+	5. Dense Layer (Fully Connected): Uses the flattened vector to perform classification.
+	6. Output Layer (Dense): A final dense layer with an activation like Softmax to provide the final prediction. 
+
+Reason to maintain order:
+
+	1. Flatten Layer at the start: We can't put a Flatten Layer at the beginning if we want to use Convolutional Layers next. Convolutional layers require a 3D structure (height, width, channels) to apply filters.
+	2. Dense Layer before Convolution: Dense Layers lose the spatial relationship between pixels. If we put them before the convolution, the network won't be able to effectively detect shapes or textures.
+	3. Activation placement: While ReLU can be its own layer, it is almost always applied immediately after the Convolutional Layer or Dense Layer to process the output of those operations.
